@@ -27,6 +27,15 @@ function LockIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function ShieldCheckIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
 function ZoomIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -56,6 +65,38 @@ function CloseIcon({ className = "w-5 h-5" }: { className?: string }) {
 }
 
 // ============================================================================
+// GUIRNALDA DE LUCES NAVIDEÑAS SUPERIOR (Holiday Fairy Lights)
+// ============================================================================
+function ChristmasFairyLights() {
+  const lightCount = 14;
+  return (
+    <div className="absolute top-0 left-0 right-0 h-6 flex justify-between items-start px-2 sm:px-6 pointer-events-none z-30 overflow-hidden">
+      {/* Guirnalda alambre */}
+      <div className="absolute top-1 left-0 right-0 h-[1.5px] bg-gradient-to-r from-emerald-950 via-emerald-800 to-emerald-950 opacity-60" />
+      {Array.from({ length: lightCount }).map((_, i) => {
+        const colors = [
+          "bg-amber-300 shadow-[0_0_12px_#fde047]",
+          "bg-red-400 shadow-[0_0_12px_#f87171]",
+          "bg-emerald-300 shadow-[0_0_12px_#6ee7b7]",
+          "bg-amber-200 shadow-[0_0_12px_#fef08a]",
+        ];
+        const color = colors[i % colors.length];
+        const delay = (i * 0.25) % 2;
+        return (
+          <div key={i} className="flex flex-col items-center">
+            <div className="w-[1px] h-1.5 bg-emerald-900" />
+            <div
+              className={`w-2.5 h-3.5 rounded-full ${color} opacity-90 transition-opacity animate-pulse`}
+              style={{ animationDelay: `${delay}s`, animationDuration: "2.2s" }}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ============================================================================
 // PANTALLA DE CARGA: BOLA DE NAVIDAD ANIMADA (Swaying Bauble)
 // ============================================================================
 function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
@@ -80,15 +121,15 @@ function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
   }, [onFinish]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#0e1a13] via-[#14261d] to-[#0a140f] p-6 text-center select-none">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#0a1811] via-[#10241a] to-[#07130d] p-6 text-center select-none">
       {/* Ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#d4af37]/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Swaying Christmas Bauble */}
-      <div className="relative w-48 h-64 mb-6 flex flex-col items-center">
-        {/* Animated pendulum swing wrapper */}
+      <div className="relative w-48 h-64 mb-4 flex flex-col items-center">
+        {/* Pendulum swing wrapper */}
         <div className="animate-bauble-swing flex flex-col items-center">
-          {/* Hanging String */}
+          {/* String */}
           <div className="w-[1.5px] h-14 bg-gradient-to-b from-amber-200 via-amber-300 to-amber-400" />
 
           {/* Golden Cap with Ring */}
@@ -117,11 +158,11 @@ function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
         </div>
       </div>
 
-      {/* Typography */}
-      <h2 className="font-editorial text-2xl sm:text-3xl text-amber-200 tracking-wide mb-1 font-bold">
-        Santa Secreto 2026
+      {/* Typography with Christmas Script */}
+      <h2 className="font-christmas-script text-5xl sm:text-6xl text-amber-200 tracking-wide mb-0.5">
+        Santa Secreto
       </h2>
-      <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/70 tracking-wider mb-6">
+      <p className="font-editorial text-xs sm:text-sm text-amber-100/80 tracking-widest uppercase mb-6">
         Cargando la magia de la Navidad...
       </p>
 
@@ -177,7 +218,7 @@ function SantaSecretAnimation() {
       </div>
 
       {/* Secret Message Header */}
-      <h3 className="font-editorial text-2xl sm:text-3xl text-amber-200 font-bold tracking-wide">
+      <h3 className="font-christmas-script text-4xl sm:text-5xl text-amber-200 font-bold tracking-wide">
         ¡Shhh... Es un secreto!
       </h3>
       <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/80 mt-1 max-w-xs mx-auto">
@@ -188,11 +229,13 @@ function SantaSecretAnimation() {
 }
 
 // ============================================================================
-// MAIN PAGE: AMIGO SECRETO 2026
+// MAIN PAGE: SANTA SECRETO 2026
 // ============================================================================
 export default function SecretSantaApp() {
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string>("");
+  const [claimedGiverId, setClaimedGiverId] = useState<string | null>(null);
+  const [isClientReady, setIsClientReady] = useState(false);
   const [isSecretAnimation, setIsSecretAnimation] = useState(false);
   const [revealData, setRevealData] = useState<{
     giverName: string;
@@ -203,7 +246,22 @@ export default function SecretSantaApp() {
   } | null>(null);
 
   const [showImageModal, setShowImageModal] = useState(false);
+  const [showSwitchConfirm, setShowSwitchConfirm] = useState(false);
   const [snowDots, setSnowDots] = useState<Array<{ id: number; left: number; delay: number; duration: number; size: number }>>([]);
+
+  // Check device lock from localStorage on mount
+  useEffect(() => {
+    setIsClientReady(true);
+    try {
+      const saved = localStorage.getItem("santa_device_claimed_id");
+      if (saved) {
+        setClaimedGiverId(saved);
+        setSelectedId(saved);
+      }
+    } catch (e) {
+      console.error("Storage error:", e);
+    }
+  }, []);
 
   // Generate lightweight snow dots
   useEffect(() => {
@@ -217,12 +275,22 @@ export default function SecretSantaApp() {
     setSnowDots(dots);
   }, []);
 
-  const handleReveal = () => {
-    if (!selectedId) return;
+  // Trigger reveal and lock device to selected participant
+  const handleAccept = () => {
+    const targetId = claimedGiverId || selectedId;
+    if (!targetId) return;
+
+    // Lock device in localStorage for anonymity and single-user restriction
+    try {
+      localStorage.setItem("santa_device_claimed_id", targetId);
+      setClaimedGiverId(targetId);
+    } catch (e) {
+      console.error("Storage write error:", e);
+    }
 
     setIsSecretAnimation(true);
 
-    const match = santaData.draw.find((d) => d.giverId === selectedId);
+    const match = santaData.draw.find((d) => d.giverId === targetId);
 
     // Santa Shhh animation plays for 2.4 seconds, then reveals
     setTimeout(() => {
@@ -239,20 +307,37 @@ export default function SecretSantaApp() {
     }, 2400);
   };
 
-  const handleClose = () => {
+  const handleHideSecret = () => {
     setRevealData(null);
-    setSelectedId("");
     setShowImageModal(false);
   };
 
+  const handleConfirmSwitchUser = () => {
+    try {
+      localStorage.removeItem("santa_device_claimed_id");
+    } catch (e) {
+      console.error(e);
+    }
+    setClaimedGiverId(null);
+    setSelectedId("");
+    setRevealData(null);
+    setShowSwitchConfirm(false);
+  };
+
+  // Find participants
+  const activeGiverId = claimedGiverId || selectedId;
+  const activeParticipant = santaData.participants.find((p) => p.id === activeGiverId);
   const selectedParticipant = santaData.participants.find((p) => p.id === selectedId);
 
   return (
     <>
       {loading && <ChristmasBaubleLoader onFinish={() => setLoading(false)} />}
 
-      <main className="relative min-h-[100dvh] bg-gradient-to-b from-[#0f2117] via-[#163324] to-[#0a1710] text-white flex flex-col justify-between items-center px-4 py-6 sm:py-10 overflow-x-hidden select-none">
-        {/* Falling Snow Dots (Clean CSS particles, no emojis) */}
+      <main className="relative min-h-[100dvh] bg-gradient-to-b from-[#0a1811] via-[#12281d] to-[#07130d] text-white flex flex-col justify-between items-center px-4 py-6 sm:py-8 overflow-x-hidden select-none">
+        {/* Festive Fairy Lights across the top */}
+        <ChristmasFairyLights />
+
+        {/* Falling Snow Dots (Clean CSS particles, zero emojis) */}
         <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden="true">
           {snowDots.map((dot) => (
             <span
@@ -264,23 +349,34 @@ export default function SecretSantaApp() {
                 animationDuration: `${dot.duration}s`,
                 width: `${dot.size}px`,
                 height: `${dot.size}px`,
-                opacity: 0.7,
+                opacity: 0.75,
               }}
             />
           ))}
         </div>
 
         {/* Holiday Ambient Glows */}
-        <div className="absolute top-10 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#911624]/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-1/4 w-80 sm:w-[450px] h-80 sm:h-[450px] bg-[#d4af37]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-12 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#911624]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-12 right-1/4 w-80 sm:w-[450px] h-80 sm:h-[450px] bg-[#d4af37]/15 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Header */}
-        <header className="relative z-20 text-center max-w-xl mx-auto mb-4 sm:mb-6">
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-200 to-amber-300 drop-shadow-sm">
+        {/* Header with Calligraphic Typography */}
+        <header className="relative z-20 text-center max-w-xl mx-auto pt-4 sm:pt-6 mb-3 sm:mb-5">
+          {/* Main Title in Christmas Calligraphy */}
+          <h1 className="font-christmas-script text-5xl sm:text-7xl md:text-8xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 drop-shadow-[0_4px_16px_rgba(212,175,55,0.4)] leading-tight">
             Santa Secreto
           </h1>
-          <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/80 mt-1 font-light">
-            Descubre a quién te tocó consentir en esta celebración navideña
+
+          {/* Subtitle with Golden Filigree Line */}
+          <div className="flex items-center justify-center gap-2 mt-1">
+            <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-r from-transparent to-amber-300/80" />
+            <span className="font-editorial text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-200/90 font-semibold">
+              Edición Familiar • Navidad 2026
+            </span>
+            <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-l from-transparent to-amber-300/80" />
+          </div>
+
+          <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/75 mt-1.5 font-light">
+            Descubre a quién te tocó consentir en esta celebración
           </p>
         </header>
 
@@ -291,21 +387,21 @@ export default function SecretSantaApp() {
 
           {/* STEP 2: REVEALED PERSON CARD */}
           {!isSecretAnimation && revealData && (
-            <div className="bg-gradient-to-b from-[#183626]/95 to-[#10241a]/95 backdrop-blur-2xl border-2 border-amber-300/40 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/70 relative overflow-hidden">
+            <div className="bg-gradient-to-b from-[#183626]/95 to-[#10241a]/95 backdrop-blur-2xl border-2 border-amber-300/40 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/80 relative overflow-hidden animate-fade-in">
               {/* Top Greeting */}
               <div className="text-center mb-5">
-                <span className="font-sans-clean text-xs uppercase tracking-widest text-amber-300 font-semibold">
+                <span className="font-editorial text-xs uppercase tracking-widest text-amber-300 font-semibold">
                   Hola, {revealData.giverName}
                 </span>
-                <h2 className="font-editorial text-xl sm:text-2xl text-white font-bold mt-0.5">
-                  Tu Santa Secreto Asignado es:
+                <h2 className="font-christmas-script text-3xl sm:text-4xl text-amber-100 drop-shadow-sm mt-0.5">
+                  Tu Santa Secreto Asignado es
                 </h2>
               </div>
 
               {/* Recipient Profile Badge & Photo Frame */}
               <div className="bg-gradient-to-r from-[#8a1320] via-[#ab1b2b] to-[#8a1320] rounded-2xl p-5 text-center shadow-lg border border-amber-300/30 mb-5 relative">
                 {/* Photo or Initials Monogram Frame */}
-                <div className="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3">
+                <div className="relative w-22 h-22 sm:w-24 sm:h-24 mx-auto mb-3">
                   <div className="w-full h-full rounded-full overflow-hidden border-2 border-amber-300 bg-[#fff5ea] text-[#8a1320] font-editorial font-bold text-3xl sm:text-4xl flex items-center justify-center shadow-md">
                     {revealData.receiverPhoto ? (
                       <img
@@ -368,28 +464,69 @@ export default function SecretSantaApp() {
               <div className="flex flex-col gap-2.5">
                 <button
                   type="button"
-                  onClick={handleClose}
+                  onClick={handleHideSecret}
                   className="w-full py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-[#4a0b12] font-sans-clean font-bold text-xs sm:text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 active:scale-98 flex items-center justify-center gap-2"
                 >
                   <LockIcon className="w-4 h-4" />
                   <span>Ocultar y guardar el secreto</span>
                 </button>
                 <p className="font-sans-clean text-[11px] text-center text-emerald-200/60 font-light">
-                  No le muestres la pantalla a nadie para guardar la sorpresa.
+                  Tu teléfono recordará tu asignación. Guárdala para que nadie la espíe.
                 </p>
               </div>
             </div>
           )}
 
-          {/* STEP 3: PARTICIPANT SELECTION (DEFAULT) */}
-          {!isSecretAnimation && !revealData && (
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/50">
+          {/* STEP 3A: DEVICE ALREADY LOCKED TO A PARTICIPANT (No peeking allowed) */}
+          {!isSecretAnimation && !revealData && isClientReady && claimedGiverId && activeParticipant && (
+            <div className="bg-gradient-to-b from-[#152e20]/95 to-[#0e2016]/95 backdrop-blur-xl border-2 border-amber-300/40 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/70 text-center relative overflow-hidden animate-fade-in">
+              {/* Christmas Ribbon Badge */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-[11px] font-sans-clean font-semibold tracking-wider uppercase mb-4">
+                <ShieldCheckIcon className="w-3.5 h-3.5 text-amber-300" />
+                <span>Dispositivo Vinculado</span>
+              </div>
+
+              {/* Greeting */}
+              <h2 className="font-christmas-script text-5xl sm:text-6xl text-amber-100 leading-tight">
+                Hola, {activeParticipant.name}
+              </h2>
+
+              <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/80 mt-2 mb-6 max-w-sm mx-auto leading-relaxed">
+                Este dispositivo está asegurado a tu nombre para que nadie más pueda ver las asignaciones.
+              </p>
+
+              {/* Single ACEPTAR Button */}
+              <button
+                type="button"
+                onClick={handleAccept}
+                className="w-full py-4 rounded-full bg-gradient-to-r from-[#911624] via-[#b81d2f] to-[#911624] hover:from-[#ab1b2b] hover:to-[#c92a3b] text-white font-sans-clean font-bold text-sm tracking-wider shadow-xl hover:shadow-2xl transition-all duration-300 active:scale-98 flex items-center justify-center gap-2"
+              >
+                <SparkleStarIcon className="w-4 h-4 text-amber-300" />
+                <span>Aceptar</span>
+              </button>
+
+              {/* Discreet Switch Participant Link (in case two people share a phone) */}
+              <div className="mt-5 pt-4 border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setShowSwitchConfirm(true)}
+                  className="text-[11px] font-sans-clean text-emerald-200/50 hover:text-amber-200 transition-colors"
+                >
+                  ¿No eres tú o compartes este teléfono? Cambiar participante
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3B: FIRST TIME SELECTION (Device not locked yet) */}
+          {!isSecretAnimation && !revealData && isClientReady && !claimedGiverId && (
+            <div className="bg-gradient-to-b from-[#152e20]/95 to-[#0e2016]/95 backdrop-blur-xl border-2 border-amber-300/40 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/70 relative overflow-hidden animate-fade-in">
               <div className="text-center mb-6 pt-1">
-                <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-amber-100">
+                <h2 className="font-christmas-script text-5xl sm:text-6xl text-amber-100 leading-tight">
                   ¿Quién eres tú?
                 </h2>
-                <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/70 mt-1 font-light">
-                  Selecciona tu nombre en la lista para descubrir a tu Santa Secreto
+                <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/80 mt-1 font-light">
+                  Elige tu nombre para vincular tu dispositivo y abrir tu sobre secreto
                 </p>
               </div>
 
@@ -397,7 +534,7 @@ export default function SecretSantaApp() {
               <div className="mb-6">
                 <label
                   htmlFor="participant-select"
-                  className="block font-sans-clean text-xs uppercase tracking-wider text-amber-200/90 font-medium mb-2"
+                  className="block font-editorial text-xs uppercase tracking-wider text-amber-200/90 font-semibold mb-2"
                 >
                   Tu nombre y apellido:
                 </label>
@@ -406,7 +543,7 @@ export default function SecretSantaApp() {
                     id="participant-select"
                     value={selectedId}
                     onChange={(e) => setSelectedId(e.target.value)}
-                    className="w-full bg-[#12241b]/95 border border-emerald-400/40 rounded-2xl px-4 py-3.5 text-sm sm:text-base text-white focus:outline-none focus:ring-2 focus:ring-amber-300 transition-all appearance-none cursor-pointer"
+                    className="w-full bg-[#0d1d14] border-2 border-amber-300/30 rounded-2xl px-4 py-3.5 text-sm sm:text-base text-white focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300/30 transition-all appearance-none cursor-pointer"
                   >
                     <option value="" disabled className="bg-gray-900 text-gray-400">
                       -- Toca aquí para elegir tu nombre --
@@ -423,27 +560,16 @@ export default function SecretSantaApp() {
                 </div>
               </div>
 
-              {/* Confirmation & Open Button */}
+              {/* Clean ACEPTAR Button (No confirmation box) */}
               {selectedParticipant ? (
-                <div className="space-y-4">
-                  <div className="p-3.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-center">
-                    <p className="font-sans-clean text-xs text-amber-100">
-                      ¿Confirmas que eres{" "}
-                      <strong className="text-white font-bold">
-                        {selectedParticipant.name}
-                      </strong>
-                      ?
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleReveal}
-                    className="w-full py-4 rounded-full bg-gradient-to-r from-[#911624] via-[#b81d2f] to-[#911624] hover:from-[#ab1b2b] hover:to-[#c92a3b] text-white font-sans-clean font-bold text-xs sm:text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 active:scale-98 flex items-center justify-center gap-2"
-                  >
-                    <SparkleStarIcon className="w-4 h-4 text-amber-300" />
-                    <span>¡Sí, soy yo! Descubrir a mi Santa Secreto</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleAccept}
+                  className="w-full py-4 rounded-full bg-gradient-to-r from-[#911624] via-[#b81d2f] to-[#911624] hover:from-[#ab1b2b] hover:to-[#c92a3b] text-white font-sans-clean font-bold text-sm tracking-wider shadow-xl hover:shadow-2xl transition-all duration-300 active:scale-98 flex items-center justify-center gap-2"
+                >
+                  <SparkleStarIcon className="w-4 h-4 text-amber-300" />
+                  <span>Aceptar</span>
+                </button>
               ) : (
                 <button
                   type="button"
@@ -456,6 +582,43 @@ export default function SecretSantaApp() {
             </div>
           )}
         </div>
+
+        {/* Modal for Device Switch Confirmation */}
+        {showSwitchConfirm && (
+          <div
+            onClick={() => setShowSwitchConfirm(false)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-sm w-full bg-[#122319] border-2 border-amber-300/40 rounded-2xl p-6 shadow-2xl text-center"
+            >
+              <h3 className="font-editorial text-xl font-bold text-amber-200 mb-2">
+                ¿Cambiar de participante?
+              </h3>
+              <p className="font-sans-clean text-xs text-emerald-100/80 leading-relaxed mb-6">
+                Esto desvinculará este dispositivo para permitir que otra persona seleccione su nombre.
+              </p>
+
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowSwitchConfirm(false)}
+                  className="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-sans-clean text-xs font-semibold transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmSwitchUser}
+                  className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-[#911624] to-[#b81d2f] hover:from-[#ab1b2b] hover:to-[#c92a3b] text-white font-sans-clean text-xs font-bold transition-all shadow-md"
+                >
+                  Sí, cambiar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Modal for Full-Size Reference Image */}
         {showImageModal && revealData?.receiverGiftImage && (
@@ -500,8 +663,8 @@ export default function SecretSantaApp() {
         )}
 
         {/* Footer */}
-        <footer className="relative z-20 text-center mt-6">
-          <p className="font-sans-clean text-[11px] text-emerald-100/50 uppercase tracking-widest">
+        <footer className="relative z-20 text-center mt-5 mb-1">
+          <p className="font-sans-clean text-[10px] sm:text-[11px] text-emerald-100/50 uppercase tracking-widest">
             Santa Secreto Familiar 2026 • Felices Fiestas
           </p>
         </footer>

@@ -7,6 +7,14 @@
 }
 
 /* Font Families */
+.font-christmas-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-christmas-title {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+}
+
 .font-editorial {
   font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
 }
