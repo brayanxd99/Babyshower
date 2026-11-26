@@ -75,7 +75,7 @@
       "name": "Vivianita",
       "gift": "Botas bajistas",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/vivianita.jpg"
     },
     {
       "id": "12",
@@ -137,7 +137,7 @@
       "receiverName": "Vivianita",
       "receiverGift": "Botas bajistas",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/vivianita.jpg"
     },
     {
       "giverId": "11",

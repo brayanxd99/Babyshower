@@ -244,11 +244,15 @@ export default function SecretSantaApp() {
   const [showSwitchConfirm, setShowSwitchConfirm] = useState(false);
   const [snowDots, setSnowDots] = useState<Array<{ id: number; left: number; delay: number; duration: number; size: number }>>([]);
 
-  // Check device lock from localStorage on mount
+  // Check device lock from localStorage on mount (versioned to reset test data)
   useEffect(() => {
     setIsClientReady(true);
     try {
-      const saved = localStorage.getItem("santa_device_claimed_id");
+      // Clear legacy test keys from previous testing
+      localStorage.removeItem("santa_device_claimed_id");
+      localStorage.removeItem("santa_device_claimed_id_v2");
+
+      const saved = localStorage.getItem("santa_device_claimed_v3");
       if (saved) {
         setClaimedGiverId(saved);
         setSelectedId(saved);
@@ -277,7 +281,7 @@ export default function SecretSantaApp() {
 
     // Lock device in localStorage for anonymity and single-user restriction
     try {
-      localStorage.setItem("santa_device_claimed_id", targetId);
+      localStorage.setItem("santa_device_claimed_v3", targetId);
       setClaimedGiverId(targetId);
     } catch (e) {
       console.error("Storage write error:", e);
@@ -309,6 +313,7 @@ export default function SecretSantaApp() {
 
   const handleConfirmSwitchUser = () => {
     try {
+      localStorage.removeItem("santa_device_claimed_v3");
       localStorage.removeItem("santa_device_claimed_id");
     } catch (e) {
       console.error(e);
