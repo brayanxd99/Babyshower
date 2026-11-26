@@ -119,7 +119,7 @@ function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
 
       {/* Typography */}
       <h2 className="font-editorial text-2xl sm:text-3xl text-amber-200 tracking-wide mb-1 font-bold">
-        Amigo Secreto 2026
+        Santa Secreto 2026
       </h2>
       <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/70 tracking-wider mb-6">
         Cargando la magia de la Navidad...
@@ -337,14 +337,6 @@ export default function SecretSantaApp() {
 
         {/* Header */}
         <header className="relative z-20 text-center max-w-xl mx-auto mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-md mb-2 sm:mb-3">
-            <SparkleStarIcon className="w-3.5 h-3.5 text-amber-300" />
-            <span className="font-sans-clean text-[11px] uppercase tracking-widest text-amber-200 font-semibold">
-              Edición Familiar • Navidad 2026
-            </span>
-            <SparkleStarIcon className="w-3.5 h-3.5 text-amber-300" />
-          </div>
-
           <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-200 to-amber-300 drop-shadow-sm">
             Santa Secreto
           </h1>
@@ -367,7 +359,7 @@ export default function SecretSantaApp() {
                   Hola, {revealData.giverName}
                 </span>
                 <h2 className="font-editorial text-xl sm:text-2xl text-white font-bold mt-0.5">
-                  Tu Amigo Secreto Asignado es:
+                  Tu Santa Secreto Asignado es:
                 </h2>
               </div>
 
@@ -461,7 +453,7 @@ export default function SecretSantaApp() {
                   ¿Quién eres tú?
                 </h2>
                 <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/70 mt-1 font-light">
-                  Selecciona tu nombre en la lista para descubrir a tu amigo secreto
+                  Selecciona tu nombre en la lista para descubrir a tu Santa Secreto
                 </p>
               </div>
 
@@ -513,7 +505,7 @@ export default function SecretSantaApp() {
                     className="w-full py-4 rounded-full bg-gradient-to-r from-[#911624] via-[#b81d2f] to-[#911624] hover:from-[#ab1b2b] hover:to-[#c92a3b] text-white font-sans-clean font-bold text-xs sm:text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 active:scale-98 flex items-center justify-center gap-2"
                   >
                     <SparkleStarIcon className="w-4 h-4 text-amber-300" />
-                    <span>¡Sí, soy yo! Descubrir a mi Amigo Secreto</span>
+                    <span>¡Sí, soy yo! Descubrir a mi Santa Secreto</span>
                   </button>
                 </div>
               ) : (
@@ -574,7 +566,7 @@ export default function SecretSantaApp() {
         {/* Footer */}
         <footer className="relative z-20 text-center mt-6">
           <p className="font-sans-clean text-[11px] text-emerald-100/50 uppercase tracking-widest">
-            Amigo Secreto Familiar 2026 • Felices Fiestas
+            Santa Secreto Familiar 2026 • Felices Fiestas
           </p>
         </footer>
       </main>
