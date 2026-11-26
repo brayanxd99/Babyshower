@@ -12,7 +12,12 @@ export default function AdminPage() {
         <header className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl">🎅</span>
+              <svg className="w-6 h-6 text-[#911624]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 4.5-4.5 2.5 2.5 0 0 1 0 5" />
+              </svg>
               <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
                 Panel Organizador • Santa Secreto 2026
               </h1>
@@ -22,7 +27,7 @@ export default function AdminPage() {
             </p>
           </div>
           <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-200">
-            ✓ Sorteo Activo y Guardado
+            Sorteo Activo y Guardado
           </span>
         </header>
 
@@ -47,8 +52,8 @@ export default function AdminPage() {
                       {item.giverName}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-700 font-semibold text-xs border border-red-200">
-                        🎁 {item.receiverName}
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 font-semibold text-xs border border-red-200">
+                        {item.receiverName}
                       </span>
                     </td>
                     <td className="px-6 py-4 max-w-xs md:max-w-md text-gray-700">

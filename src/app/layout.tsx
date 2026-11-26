@@ -9,10 +9,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Amigo Secreto 2026 🎄 | Gran Sorteo Navideño",
+  title: "Amigo Secreto 2026 | Gran Sorteo Navideño",
   description: "Descubre a quién te tocó consentir en nuestro Santa Secreto familiar.",
   openGraph: {
-    title: "Amigo Secreto 2026 🎄 | Gran Sorteo Navideño",
+    title: "Amigo Secreto 2026 | Gran Sorteo Navideño",
     description: "Descubre a quién te tocó consentir en nuestro Santa Secreto familiar.",
     url: "https://babyshower-ochre.vercel.app",
     siteName: "Amigo Secreto 2026",

@@ -8,14 +8,14 @@
 
 /* Font Families */
 .font-editorial {
-  font-family: 'Cormorant Garamond', 'Latosce', 'Didot', 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
 }
 
 .font-sans-clean {
-  font-family: 'Century Gothic', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Montserrat', 'Century Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* 3D Envelope Flip Utilities (preserved for /selah) */
+/* 3D Flip Utilities (preserved for /selah) */
 .perspective-1200 {
   perspective: 1200px;
   -webkit-perspective: 1200px;
@@ -53,102 +53,110 @@
   -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Touch optimization for iOS */
+/* iOS tap highlight fix */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Christmas Animations */
-@keyframes snowFall {
+/* Christmas Bauble Pendulum Swing Animation */
+@keyframes baubleSwing {
   0% {
-    transform: translateY(-10vh) translateX(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(105vh) translateX(20px);
-    opacity: 0.2;
-  }
-}
-
-.snowflake {
-  position: fixed;
-  top: -10px;
-  color: white;
-  pointer-events: none;
-  z-index: 20;
-  user-select: none;
-  animation-name: snowFall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@keyframes giftWiggle {
-  0%, 100% {
-    transform: rotate(0deg) scale(1);
-  }
-  20% {
-    transform: rotate(-6deg) scale(1.04);
-  }
-  40% {
-    transform: rotate(6deg) scale(1.04);
-  }
-  60% {
-    transform: rotate(-4deg) scale(1.02);
-  }
-  80% {
-    transform: rotate(4deg) scale(1.02);
-  }
-}
-
-.animate-gift-wiggle {
-  animation: giftWiggle 1.4s ease-in-out infinite;
-}
-
-@keyframes giftOpenLid {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 1;
+    transform: rotate(-16deg);
   }
   50% {
-    transform: translateY(-40px) rotate(-15deg);
-    opacity: 0.9;
+    transform: rotate(16deg);
   }
   100% {
-    transform: translateY(-80px) rotate(-35deg);
+    transform: rotate(-16deg);
+  }
+}
+
+.animate-bauble-swing {
+  transform-origin: 50% 0%;
+  animation: baubleSwing 3.2s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Bauble Light Shimmer */
+@keyframes baubleShimmer {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateX(-30%) rotate(-15deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(30%) rotate(15deg);
+  }
+}
+
+.animate-bauble-shimmer {
+  animation: baubleShimmer 3s ease-in-out infinite;
+}
+
+/* Santa Secret Shhh Breathing Animation */
+@keyframes santaGentle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.animate-santa-breath {
+  animation: santaGentle 2.6s ease-in-out infinite;
+}
+
+@keyframes fingerShhh {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-finger-shhh {
+  animation: fingerShhh 2.2s ease-in-out infinite;
+}
+
+/* Falling Snowflakes (Clean CSS particles, no emojis) */
+@keyframes snowParticleFall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(50vh) translateX(15px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-15px);
     opacity: 0;
   }
 }
 
-.animate-open-lid {
-  animation: giftOpenLid 0.7s ease-out forwards;
+.snow-dot {
+  position: fixed;
+  top: -10px;
+  background-color: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  animation-name: snowParticleFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-@keyframes festivePulse {
+/* Subtle Golden Glow */
+@keyframes goldGlow {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-    transform: scale(1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
   }
   50% {
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
-    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
   }
 }
 
-.animate-festive-pulse {
-  animation: festivePulse 2.5s infinite;
-}
-
-@keyframes starTwinkle {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-.animate-twinkle {
-  animation: starTwinkle 2s infinite ease-in-out;
+.animate-gold-glow {
+  animation: goldGlow 2.8s infinite ease-in-out;
 }
