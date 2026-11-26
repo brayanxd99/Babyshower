@@ -5,7 +5,7 @@
       "name": "Brayan herrera",
       "gift": "figuras armables ( tipo lego pero otra marca), sacos gruesos, camisas tipo polo, chaqueta de usuario diario, adaptador para macbook",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/brayan_herrera.jpg"
     },
     {
       "id": "2",
@@ -47,7 +47,7 @@
       "name": "Erika Criales",
       "gift": "Candado para la moto jiji",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/erika_criales.jpg"
     },
     {
       "id": "8",
@@ -82,7 +82,7 @@
       "name": "Gabriel reapira",
       "gift": "Ropa deportiva algo deportivo",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/gabriel_reapira.jpg"
     },
     {
       "id": "13",
@@ -110,7 +110,7 @@
       "name": "Dylan Soracá",
       "gift": "Ya no quiero la maleta quiero una sudadera nike quiero este diseño PORFAVOR guarda la imagien cuando vallas a un negocio y la muestras esa tal cual plisss me gusta mucho  o Una maleta negra y marcadores artos",
       "giftImage": "/gifts/dylan_sudadera.png",
-      "photo": ""
+      "photo": "/participants/dylan_soraca.jpg"
     },
     {
       "id": "17",
@@ -155,7 +155,7 @@
       "receiverName": "Gabriel reapira",
       "receiverGift": "Ropa deportiva algo deportivo",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/gabriel_reapira.jpg"
     },
     {
       "giverId": "12",
@@ -173,7 +173,7 @@
       "receiverName": "Erika Criales",
       "receiverGift": "Candado para la moto jiji",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/erika_criales.jpg"
     },
     {
       "giverId": "7",
@@ -191,7 +191,7 @@
       "receiverName": "Brayan herrera",
       "receiverGift": "figuras armables ( tipo lego pero otra marca), sacos gruesos, camisas tipo polo, chaqueta de usuario diario, adaptador para macbook",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/brayan_herrera.jpg"
     },
     {
       "giverId": "1",
@@ -236,7 +236,7 @@
       "receiverName": "Dylan Soracá",
       "receiverGift": "Ya no quiero la maleta quiero una sudadera nike quiero este diseño PORFAVOR guarda la imagien cuando vallas a un negocio y la muestras esa tal cual plisss me gusta mucho  o Una maleta negra y marcadores artos",
       "receiverGiftImage": "/gifts/dylan_sudadera.png",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/dylan_soraca.jpg"
     },
     {
       "giverId": "16",

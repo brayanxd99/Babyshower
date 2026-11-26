@@ -361,15 +361,6 @@ export default function SecretSantaApp() {
             Santa Secreto
           </h1>
 
-          {/* Subtitle with Golden Filigree Line */}
-          <div className="flex items-center justify-center gap-2 mt-1">
-            <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-r from-transparent to-amber-300/80" />
-            <span className="font-editorial text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-200/90 font-semibold">
-              Edición Familiar • Navidad 2026
-            </span>
-            <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-l from-transparent to-amber-300/80" />
-          </div>
-
           <p className="font-sans-clean text-xs sm:text-sm text-emerald-100/75 mt-1.5 font-light">
             Descubre a quién te tocó consentir en esta celebración
           </p>
