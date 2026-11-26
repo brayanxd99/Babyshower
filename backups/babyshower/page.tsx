@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 "use client";
 import { useState, useEffect } from "react";
 import { ShoppingCart, Trash2, MapPin, Calendar, CheckCircle2 } from "lucide-react";

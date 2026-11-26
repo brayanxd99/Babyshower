@@ -1,61 +1,90 @@
-export const dynamic = 'force-dynamic';
-import prisma from '@/lib/prisma';
-import { Heart } from 'lucide-react';
+import React from 'react';
+import santaData from '@/data/santa_data.json';
 
-export default async function AdminPage() {
-  const products = await prisma.product.findMany({
-    include: { reservations: true },
-    orderBy: { category: 'asc' }
-  });
+export const dynamic = 'force-dynamic';
+
+export default function AdminPage() {
+  const draw = santaData.draw;
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <h1 className="text-3xl font-serif text-[#d8a1a4] mb-8 flex items-center gap-3">
-        <Heart /> Panel de Padres
-      </h1>
+    <div className="min-h-screen bg-gray-50 p-6 md:p-10 font-sans text-gray-800">
+      <div className="max-w-6xl mx-auto">
+        <header className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">🎅</span>
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+                Panel Organizador • Santa Secreto 2026
+              </h1>
+            </div>
+            <p className="text-sm text-gray-500 mt-1">
+              Resultados oficiales del sorteo para los {draw.length} participantes.
+            </p>
+          </div>
+          <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-200">
+            ✓ Sorteo Activo y Guardado
+          </span>
+        </header>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <table className="w-full text-left text-sm text-gray-600">
-          <thead className="bg-pink-50 text-gray-800">
-            <tr>
-              <th className="px-6 py-4 font-medium">Regalo</th>
-              <th className="px-6 py-4 font-medium">Categoría</th>
-              <th className="px-6 py-4 font-medium">Reservados / Necesarios</th>
-              <th className="px-6 py-4 font-medium">Invitados</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {products.map(product => {
-              const reservedQty = product.reservations.reduce((acc, curr) => acc + curr.quantity, 0);
-              return (
-                <tr key={product.id} className="hover:bg-gray-50/50">
-                  <td className="px-6 py-4 font-medium text-gray-800">{product.name}</td>
-                  <td className="px-6 py-4">{product.category}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded-full text-xs font-bold ${reservedQty === product.quantityNeeded ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-                      {reservedQty} / {product.quantityNeeded}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    {product.reservations.length === 0 ? (
-                      <span className="text-gray-400 italic">Nadie aún</span>
-                    ) : (
-                      <ul className="space-y-1">
-                        {product.reservations.map(res => (
-                          <li key={res.id} className="text-sm">
-                            <span className="font-medium">{res.guestName}</span> 
-                            {res.quantity > 1 && ` (x${res.quantity})`}
-                            {res.message && <span className="block text-xs text-gray-500 italic mt-0.5">"{res.message}"</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </td>
+        {/* Draw Table */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm text-gray-600">
+              <thead className="bg-[#122319] text-amber-200 text-xs uppercase tracking-wider">
+                <tr>
+                  <th className="px-6 py-4 font-semibold">#</th>
+                  <th className="px-6 py-4 font-semibold">Quién Regala (Giver)</th>
+                  <th className="px-6 py-4 font-semibold">A Quién le Regala (Receiver)</th>
+                  <th className="px-6 py-4 font-semibold">Regalo que Desea</th>
+                  <th className="px-6 py-4 font-semibold">Foto Referencia</th>
                 </tr>
-              )
-            })}
-          </tbody>
-        </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {draw.map((item, idx) => (
+                  <tr key={idx} className="hover:bg-amber-50/40 transition-colors">
+                    <td className="px-6 py-4 font-medium text-gray-400">{idx + 1}</td>
+                    <td className="px-6 py-4 font-bold text-gray-900">
+                      {item.giverName}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-700 font-semibold text-xs border border-red-200">
+                        🎁 {item.receiverName}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 max-w-xs md:max-w-md text-gray-700">
+                      <p className="line-clamp-2 hover:line-clamp-none transition-all cursor-pointer" title={item.receiverGift}>
+                        {item.receiverGift}
+                      </p>
+                    </td>
+                    <td className="px-6 py-4">
+                      {item.receiverGiftImage ? (
+                        <a
+                          href={item.receiverGiftImage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block relative w-12 h-12 rounded-lg overflow-hidden border border-gray-200 hover:scale-110 transition-transform shadow-xs"
+                          title="Ver imagen"
+                        >
+                          <img
+                            src={item.receiverGiftImage}
+                            alt="Ref"
+                            className="w-full h-full object-cover"
+                          />
+                        </a>
+                      ) : (
+                        <span className="text-gray-400 text-xs italic">Sin foto</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-8 text-center text-xs text-gray-400">
+          Amigo Secreto 2026 • Este panel es confidencial para el organizador.
+        </div>
       </div>
     </div>
   );

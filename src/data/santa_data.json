@@ -1,0 +1,244 @@
+{
+  "participants": [
+    {
+      "id": "1",
+      "name": "Brayan herrera",
+      "gift": "figuras armables ( tipo lego pero otra marca), sacos gruesos, camisas tipo polo, chaqueta de usuario diario, adaptador para macbook",
+      "giftImage": ""
+    },
+    {
+      "id": "2",
+      "name": "Pedro Granados",
+      "gift": "Manos libres",
+      "giftImage": ""
+    },
+    {
+      "id": "3",
+      "name": "Valentina Roldan",
+      "gift": "Una agenda de cuerina y un esfero si alcanza dentro del presupuesto. Adjunto imágenes orientativas, no son difíciles de encontrar hay paginas en instagram o he visto que en SHEIN también lo venden, que la agenda no sea muy pequeña porque ya tengo una así, que sea del tamaño de un cuaderno pequeño escolar. Y el esfero, si es el caso, que no sea de colores vivos o pasteles, mejor colores tierra o en su preferencia oscuros. (Para lo anterior y que sea mas facil la búsqueda, mis colores favoritos son: negro, vinotinto, beige, cafe y verde militar)",
+      "giftImage": "/gifts/valentina.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Angie Pulido",
+      "gift": "Un cargador portátil con carga magnética o un buzo termino lindo o uno de esos buzos calentitos un diseño lindo que vaya con mi personalidad y una hamburgurcita",
+      "giftImage": "/gifts/angie.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Alex Soracá",
+      "gift": "Impermeable tipo sudadera para motero de las buenas y 1 docena de medias tobilleras jajajajajaja",
+      "giftImage": ""
+    },
+    {
+      "id": "6",
+      "name": "Yohana Granados",
+      "gift": "Un bono de leonisa",
+      "giftImage": ""
+    },
+    {
+      "id": "7",
+      "name": "Erika Criales",
+      "gift": "Candado para la moto jiji",
+      "giftImage": ""
+    },
+    {
+      "id": "8",
+      "name": "Sebastián",
+      "gift": "Me gustaría unos guantes de cuero negros o cafés o una chaqueta de cuerina de esas que se encuentran en chapinero valen como 110 o 120",
+      "giftImage": "/gifts/sebastian.jpg"
+    },
+    {
+      "id": "9",
+      "name": "Sandra granados",
+      "gift": "Almohadas ortopédicas- cosas deportivas",
+      "giftImage": ""
+    },
+    {
+      "id": "10",
+      "name": "Nelsy granados",
+      "gift": "Zapatos - chaleco de jean largo",
+      "giftImage": ""
+    },
+    {
+      "id": "11",
+      "name": "Vivianita",
+      "gift": "Botas bajistas",
+      "giftImage": ""
+    },
+    {
+      "id": "12",
+      "name": "Gabriel reapira",
+      "gift": "Ropa deportiva algo deportivo",
+      "giftImage": ""
+    },
+    {
+      "id": "13",
+      "name": "Samuel",
+      "gift": "El tomo 11de las 100 novias que te quieren mucho mucho (es un libro/manga)",
+      "giftImage": "/gifts/samuel.jpg"
+    },
+    {
+      "id": "14",
+      "name": "Alexandra pulido",
+      "gift": "Un espejo cuerpo entero con luces led que se pare solo",
+      "giftImage": ""
+    },
+    {
+      "id": "15",
+      "name": "Jhon Granados",
+      "gift": "Lo que sea",
+      "giftImage": ""
+    },
+    {
+      "id": "16",
+      "name": "Dylan Soracá",
+      "gift": "Ya no quiero la maleta quiero una sudadera nike quiero este diseño PORFAVOR guarda la imagien cuando vallas a un negocio y la muestras esa tal cual plisss me gusta mucho  o Una maleta negra y marcadores artos",
+      "giftImage": "/gifts/dylan_sudadera.png"
+    },
+    {
+      "id": "17",
+      "name": "Oscar",
+      "gift": "Chaqueta impermeable XI \nAnti fluido no tan bombacha",
+      "giftImage": ""
+    }
+  ],
+  "draw": [
+    {
+      "giverId": "17",
+      "giverName": "Oscar",
+      "receiverId": "3",
+      "receiverName": "Valentina Roldan",
+      "receiverGift": "Una agenda de cuerina y un esfero si alcanza dentro del presupuesto. Adjunto imágenes orientativas, no son difíciles de encontrar hay paginas en instagram o he visto que en SHEIN también lo venden, que la agenda no sea muy pequeña porque ya tengo una así, que sea del tamaño de un cuaderno pequeño escolar. Y el esfero, si es el caso, que no sea de colores vivos o pasteles, mejor colores tierra o en su preferencia oscuros. (Para lo anterior y que sea mas facil la búsqueda, mis colores favoritos son: negro, vinotinto, beige, cafe y verde militar)",
+      "receiverGiftImage": "/gifts/valentina.jpg"
+    },
+    {
+      "giverId": "3",
+      "giverName": "Valentina Roldan",
+      "receiverId": "11",
+      "receiverName": "Vivianita",
+      "receiverGift": "Botas bajistas",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "11",
+      "giverName": "Vivianita",
+      "receiverId": "2",
+      "receiverName": "Pedro Granados",
+      "receiverGift": "Manos libres",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "2",
+      "giverName": "Pedro Granados",
+      "receiverId": "12",
+      "receiverName": "Gabriel reapira",
+      "receiverGift": "Ropa deportiva algo deportivo",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "12",
+      "giverName": "Gabriel reapira",
+      "receiverId": "15",
+      "receiverName": "Jhon Granados",
+      "receiverGift": "Lo que sea",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "15",
+      "giverName": "Jhon Granados",
+      "receiverId": "7",
+      "receiverName": "Erika Criales",
+      "receiverGift": "Candado para la moto jiji",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "7",
+      "giverName": "Erika Criales",
+      "receiverId": "6",
+      "receiverName": "Yohana Granados",
+      "receiverGift": "Un bono de leonisa",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "6",
+      "giverName": "Yohana Granados",
+      "receiverId": "1",
+      "receiverName": "Brayan herrera",
+      "receiverGift": "figuras armables ( tipo lego pero otra marca), sacos gruesos, camisas tipo polo, chaqueta de usuario diario, adaptador para macbook",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "1",
+      "giverName": "Brayan herrera",
+      "receiverId": "5",
+      "receiverName": "Alex Soracá",
+      "receiverGift": "Impermeable tipo sudadera para motero de las buenas y 1 docena de medias tobilleras jajajajajaja",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "5",
+      "giverName": "Alex Soracá",
+      "receiverId": "9",
+      "receiverName": "Sandra granados",
+      "receiverGift": "Almohadas ortopédicas- cosas deportivas",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "9",
+      "giverName": "Sandra granados",
+      "receiverId": "10",
+      "receiverName": "Nelsy granados",
+      "receiverGift": "Zapatos - chaleco de jean largo",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "10",
+      "giverName": "Nelsy granados",
+      "receiverId": "8",
+      "receiverName": "Sebastián",
+      "receiverGift": "Me gustaría unos guantes de cuero negros o cafés o una chaqueta de cuerina de esas que se encuentran en chapinero valen como 110 o 120",
+      "receiverGiftImage": "/gifts/sebastian.jpg"
+    },
+    {
+      "giverId": "8",
+      "giverName": "Sebastián",
+      "receiverId": "16",
+      "receiverName": "Dylan Soracá",
+      "receiverGift": "Ya no quiero la maleta quiero una sudadera nike quiero este diseño PORFAVOR guarda la imagien cuando vallas a un negocio y la muestras esa tal cual plisss me gusta mucho  o Una maleta negra y marcadores artos",
+      "receiverGiftImage": "/gifts/dylan_sudadera.png"
+    },
+    {
+      "giverId": "16",
+      "giverName": "Dylan Soracá",
+      "receiverId": "14",
+      "receiverName": "Alexandra pulido",
+      "receiverGift": "Un espejo cuerpo entero con luces led que se pare solo",
+      "receiverGiftImage": ""
+    },
+    {
+      "giverId": "14",
+      "giverName": "Alexandra pulido",
+      "receiverId": "13",
+      "receiverName": "Samuel",
+      "receiverGift": "El tomo 11de las 100 novias que te quieren mucho mucho (es un libro/manga)",
+      "receiverGiftImage": "/gifts/samuel.jpg"
+    },
+    {
+      "giverId": "13",
+      "giverName": "Samuel",
+      "receiverId": "4",
+      "receiverName": "Angie Pulido",
+      "receiverGift": "Un cargador portátil con carga magnética o un buzo termino lindo o uno de esos buzos calentitos un diseño lindo que vaya con mi personalidad y una hamburgurcita",
+      "receiverGiftImage": "/gifts/angie.jpg"
+    },
+    {
+      "giverId": "4",
+      "giverName": "Angie Pulido",
+      "receiverId": "17",
+      "receiverName": "Oscar",
+      "receiverGift": "Chaqueta impermeable XI \nAnti fluido no tan bombacha",
+      "receiverGiftImage": ""
+    }
+  ]
+}

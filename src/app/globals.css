@@ -6,7 +6,7 @@
   }
 }
 
-/* Font Families matching SELAH Brand Guidelines */
+/* Font Families */
 .font-editorial {
   font-family: 'Cormorant Garamond', 'Latosce', 'Didot', 'Playfair Display', Georgia, serif;
 }
@@ -15,7 +15,7 @@
   font-family: 'Century Gothic', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* 3D Envelope Flip Utilities (Fully WebKit & Safari iOS compatible) */
+/* 3D Envelope Flip Utilities (preserved for /selah) */
 .perspective-1200 {
   perspective: 1200px;
   -webkit-perspective: 1200px;
@@ -48,85 +48,107 @@
   -webkit-transform: rotateY(180deg);
 }
 
-/* Smooth hardware accelerated animations */
 .transition-flip {
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* iOS tap highlight fix */
+/* Touch optimization for iOS */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Animations */
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-gentle-float {
-  animation: gentleFloat 4s ease-in-out infinite;
-}
-
-@keyframes beadSlide {
+/* Christmas Animations */
+@keyframes snowFall {
   0% {
-    transform: translateX(-40px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
+    transform: translateY(-10vh) translateX(0);
     opacity: 1;
   }
   100% {
-    transform: translateX(160px);
+    transform: translateY(105vh) translateX(20px);
+    opacity: 0.2;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  z-index: 20;
+  user-select: none;
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes giftWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  40% {
+    transform: rotate(6deg) scale(1.04);
+  }
+  60% {
+    transform: rotate(-4deg) scale(1.02);
+  }
+  80% {
+    transform: rotate(4deg) scale(1.02);
+  }
+}
+
+.animate-gift-wiggle {
+  animation: giftWiggle 1.4s ease-in-out infinite;
+}
+
+@keyframes giftOpenLid {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-40px) rotate(-15deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-80px) rotate(-35deg);
     opacity: 0;
   }
 }
 
-.animate-bead-1 {
-  animation: beadSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-open-lid {
+  animation: giftOpenLid 0.7s ease-out forwards;
 }
 
-.animate-bead-2 {
-  animation: beadSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.6s infinite;
-}
-
-.animate-bead-3 {
-  animation: beadSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
-}
-
-.animate-bead-4 {
-  animation: beadSlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.8s infinite;
-}
-
-@keyframes sealPulse {
+@keyframes festivePulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(167, 84, 112, 0.4);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(167, 84, 112, 0);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
     transform: scale(1.02);
   }
 }
 
-.animate-seal-pulse {
-  animation: sealPulse 2.8s ease-in-out infinite;
+.animate-festive-pulse {
+  animation: festivePulse 2.5s infinite;
 }
 
-/* Baby Shower legacy page scoped styles */
-.babyshower-scope {
-  cursor: url('/butterfly-cursor.png') 16 16, auto;
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
-.babyshower-scope button, 
-.babyshower-scope a, 
-.babyshower-scope input {
-  cursor: url('/butterfly-cursor.png') 16 16, pointer !important;
+
+.animate-twinkle {
+  animation: starTwinkle 2s infinite ease-in-out;
 }
