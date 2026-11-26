@@ -19,28 +19,28 @@
       "name": "Valentina Roldan",
       "gift": "Una agenda de cuerina y un esfero si alcanza dentro del presupuesto. Adjunto imágenes orientativas, no son difíciles de encontrar hay paginas en instagram o he visto que en SHEIN también lo venden, que la agenda no sea muy pequeña porque ya tengo una así, que sea del tamaño de un cuaderno pequeño escolar. Y el esfero, si es el caso, que no sea de colores vivos o pasteles, mejor colores tierra o en su preferencia oscuros. (Para lo anterior y que sea mas facil la búsqueda, mis colores favoritos son: negro, vinotinto, beige, cafe y verde militar)",
       "giftImage": "/gifts/valentina.jpg",
-      "photo": ""
+      "photo": "/participants/valentina_roldan.jpg"
     },
     {
       "id": "4",
       "name": "Angie Pulido",
       "gift": "Un cargador portátil con carga magnética o un buzo termino lindo o uno de esos buzos calentitos un diseño lindo que vaya con mi personalidad y una hamburgurcita",
       "giftImage": "/gifts/angie.jpg",
-      "photo": ""
+      "photo": "/participants/angie_pulido.jpg"
     },
     {
       "id": "5",
       "name": "Alex Soracá",
       "gift": "Impermeable tipo sudadera para motero de las buenas y 1 docena de medias tobilleras jajajajajaja",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/alex_soraca.jpg"
     },
     {
       "id": "6",
       "name": "Yohana Granados",
       "gift": "Un bono de leonisa",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/yohana_granados.jpg"
     },
     {
       "id": "7",
@@ -68,7 +68,7 @@
       "name": "Nelsy granados",
       "gift": "Zapatos - chaleco de jean largo",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/nelsy_granados.jpg"
     },
     {
       "id": "11",
@@ -89,14 +89,14 @@
       "name": "Samuel",
       "gift": "El tomo 11de las 100 novias que te quieren mucho mucho (es un libro/manga)",
       "giftImage": "/gifts/samuel.jpg",
-      "photo": ""
+      "photo": "/participants/samuel.jpg"
     },
     {
       "id": "14",
       "name": "Alexandra pulido",
       "gift": "Un espejo cuerpo entero con luces led que se pare solo",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/alexandra_pulido.jpg"
     },
     {
       "id": "15",
@@ -128,7 +128,7 @@
       "receiverName": "Valentina Roldan",
       "receiverGift": "Una agenda de cuerina y un esfero si alcanza dentro del presupuesto. Adjunto imágenes orientativas, no son difíciles de encontrar hay paginas en instagram o he visto que en SHEIN también lo venden, que la agenda no sea muy pequeña porque ya tengo una así, que sea del tamaño de un cuaderno pequeño escolar. Y el esfero, si es el caso, que no sea de colores vivos o pasteles, mejor colores tierra o en su preferencia oscuros. (Para lo anterior y que sea mas facil la búsqueda, mis colores favoritos son: negro, vinotinto, beige, cafe y verde militar)",
       "receiverGiftImage": "/gifts/valentina.jpg",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/valentina_roldan.jpg"
     },
     {
       "giverId": "3",
@@ -182,7 +182,7 @@
       "receiverName": "Yohana Granados",
       "receiverGift": "Un bono de leonisa",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/yohana_granados.jpg"
     },
     {
       "giverId": "6",
@@ -200,7 +200,7 @@
       "receiverName": "Alex Soracá",
       "receiverGift": "Impermeable tipo sudadera para motero de las buenas y 1 docena de medias tobilleras jajajajajaja",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/alex_soraca.jpg"
     },
     {
       "giverId": "5",
@@ -218,7 +218,7 @@
       "receiverName": "Nelsy granados",
       "receiverGift": "Zapatos - chaleco de jean largo",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/nelsy_granados.jpg"
     },
     {
       "giverId": "10",
@@ -245,7 +245,7 @@
       "receiverName": "Alexandra pulido",
       "receiverGift": "Un espejo cuerpo entero con luces led que se pare solo",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/alexandra_pulido.jpg"
     },
     {
       "giverId": "14",
@@ -254,7 +254,7 @@
       "receiverName": "Samuel",
       "receiverGift": "El tomo 11de las 100 novias que te quieren mucho mucho (es un libro/manga)",
       "receiverGiftImage": "/gifts/samuel.jpg",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/samuel.jpg"
     },
     {
       "giverId": "13",
@@ -263,7 +263,7 @@
       "receiverName": "Angie Pulido",
       "receiverGift": "Un cargador portátil con carga magnética o un buzo termino lindo o uno de esos buzos calentitos un diseño lindo que vaya con mi personalidad y una hamburgurcita",
       "receiverGiftImage": "/gifts/angie.jpg",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/angie_pulido.jpg"
     },
     {
       "giverId": "4",

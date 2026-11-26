@@ -445,10 +445,7 @@ export default function SecretSantaApp() {
           {/* STEP 3: PARTICIPANT SELECTION (DEFAULT) */}
           {!isSecretAnimation && !revealData && (
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/50">
-              <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-3 text-amber-300">
-                  <GiftBoxIcon className="w-6 h-6" />
-                </div>
+              <div className="text-center mb-6 pt-1">
                 <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-amber-100">
                   ¿Quién eres tú?
                 </h2>

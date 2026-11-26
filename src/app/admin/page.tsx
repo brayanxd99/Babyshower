@@ -52,9 +52,22 @@ export default function AdminPage() {
                       {item.giverName}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 font-semibold text-xs border border-red-200">
-                        {item.receiverName}
-                      </span>
+                      <div className="flex items-center gap-2.5">
+                        {item.receiverPhoto ? (
+                          <img
+                            src={item.receiverPhoto}
+                            alt={item.receiverName}
+                            className="w-8 h-8 rounded-full object-cover border border-amber-300 shadow-xs"
+                          />
+                        ) : (
+                          <div className="w-8 h-8 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center border border-red-200">
+                            {item.receiverName.charAt(0)}
+                          </div>
+                        )}
+                        <span className="font-semibold text-xs text-red-700">
+                          {item.receiverName}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-6 py-4 max-w-xs md:max-w-md text-gray-700">
                       <p className="line-clamp-2 hover:line-clamp-none transition-all cursor-pointer" title={item.receiverGift}>
