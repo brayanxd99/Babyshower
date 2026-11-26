@@ -149,92 +149,31 @@ function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
 // ============================================================================
 function SantaSecretAnimation() {
   return (
-    <div className="flex flex-col items-center justify-center py-8 text-center animate-fade-in select-none">
+    <div className="flex flex-col items-center justify-center py-6 text-center animate-fade-in select-none">
       {/* Ambient Glow */}
-      <div className="absolute w-64 h-64 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute w-72 h-72 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Santa Illustration Vector */}
-      <div className="relative w-56 h-56 sm:w-64 sm:h-64 mb-4 flex items-center justify-center animate-santa-breath">
-        <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-2xl">
-          {/* Hat Shadow */}
-          <ellipse cx="100" cy="50" rx="42" ry="14" fill="#6d101b" opacity="0.4" />
-
-          {/* Red Santa Hat */}
-          <path
-            d="M 60 70 Q 100 20 140 70 Q 150 40 165 55 Q 175 70 160 85 Q 130 65 100 65 Q 75 65 60 70 Z"
-            fill="#ba182a"
+      {/* Santa Image with Animated Frame */}
+      <div className="relative w-64 sm:w-72 h-44 sm:h-48 mb-5 flex items-center justify-center animate-santa-breath">
+        <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-amber-300/70 shadow-2xl shadow-black/80 bg-black/40">
+          <img
+            src="/santa-shhh.jpg"
+            alt="Santa Secreto Shhh"
+            className="w-full h-full object-cover object-center"
           />
-          {/* Hat Pompom */}
-          <circle cx="165" cy="85" r="13" fill="#f8f9fa" />
-          <circle cx="164" cy="84" r="10" fill="#ffffff" />
+          {/* Subtle gold ring */}
+          <div className="absolute inset-0 ring-1 ring-inset ring-amber-300/40 rounded-2xl pointer-events-none" />
+          {/* Subtle bottom vignette */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+        </div>
 
-          {/* Hat White Fur Trim */}
-          <rect x="52" y="64" width="96" height="20" rx="10" fill="#ffffff" />
-          <rect x="55" y="66" width="90" height="16" rx="8" fill="#f1f3f5" opacity="0.7" />
-
-          {/* Face */}
-          <ellipse cx="100" cy="98" rx="36" ry="32" fill="#ffd1b3" />
-
-          {/* Rosy Cheeks */}
-          <circle cx="75" cy="104" r="8" fill="#ff9999" opacity="0.6" />
-          <circle cx="125" cy="104" r="8" fill="#ff9999" opacity="0.6" />
-
-          {/* Left Eye (Friendly Winking) */}
-          <path d="M 72 94 Q 78 90 84 94" fill="none" stroke="#333333" strokeWidth="2.5" strokeLinecap="round" />
-
-          {/* Right Eye (Open and Twinkling) */}
-          <ellipse cx="120" cy="93" rx="4.5" ry="5.5" fill="#222222" />
-          <circle cx="121.5" cy="91.5" r="1.8" fill="#ffffff" />
-
-          {/* Nose */}
-          <ellipse cx="100" cy="103" rx="9" ry="7" fill="#ff9f80" />
-
-          {/* Big Snowy White Beard */}
-          <path
-            d="M 64 96 Q 50 130 70 165 Q 100 185 130 165 Q 150 130 136 96 Q 100 115 64 96 Z"
-            fill="#ffffff"
-          />
-          <path
-            d="M 74 105 Q 65 130 80 155 Q 100 170 120 155 Q 135 130 126 105 Q 100 115 74 105 Z"
-            fill="#f1f3f5"
-            opacity="0.5"
-          />
-
-          {/* Mustache */}
-          <path
-            d="M 100 112 Q 80 110 68 120 Q 85 130 100 118 Q 115 130 132 120 Q 120 110 100 112 Z"
-            fill="#ffffff"
-          />
-
-          {/* Red Coat Collar Behind Hand */}
-          <path d="M 60 170 L 140 170 L 150 200 L 50 200 Z" fill="#911624" />
-
-          {/* Glove & Finger Doing "SHHH" Gesture */}
-          <g className="animate-finger-shhh">
-            {/* Forearm & White Fur Cuff */}
-            <ellipse cx="118" cy="155" rx="14" ry="9" fill="#ffffff" />
-
-            {/* Red Sleeve */}
-            <path d="M 115 160 Q 135 175 145 195 L 125 200 Q 110 175 105 165 Z" fill="#ba182a" />
-
-            {/* Hand / Fist */}
-            <ellipse cx="105" cy="140" rx="10" ry="9" fill="#ffffff" />
-
-            {/* Raised Index Finger Resting on Lips */}
-            <path
-              d="M 100 142 L 100 108 A 4 4 0 0 1 108 108 L 108 142 Z"
-              fill="#ffffff"
-              stroke="#e2e8f0"
-              strokeWidth="0.8"
-            />
-          </g>
-
-          {/* Subtle Twinkle Stars Around Santa */}
-          <g className="text-amber-300">
-            <path d="M 40 50 L 42 56 L 48 58 L 42 60 L 40 66 L 38 60 L 32 58 L 38 56 Z" fill="#ffd166" />
-            <path d="M 160 130 L 161.5 134 L 166 135.5 L 161.5 137 L 160 141 L 158.5 137 L 154 135.5 L 158.5 134 Z" fill="#ffd166" />
-          </g>
-        </svg>
+        {/* Floating golden sparkle stars around the frame */}
+        <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300 flex items-center justify-center shadow-lg animate-pulse">
+          <SparkleStarIcon className="w-4 h-4 text-amber-300" />
+        </div>
+        <div className="absolute -bottom-2 -left-2 w-7 h-7 rounded-full bg-red-500/20 border border-amber-300/60 flex items-center justify-center shadow-lg animate-pulse">
+          <SparkleStarIcon className="w-3.5 h-3.5 text-amber-200" />
+        </div>
       </div>
 
       {/* Secret Message Header */}

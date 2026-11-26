@@ -12,7 +12,7 @@
       "name": "Pedro Granados",
       "gift": "Manos libres",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/pedro_granados.jpg"
     },
     {
       "id": "3",
@@ -54,14 +54,14 @@
       "name": "Sebastián",
       "gift": "Me gustaría unos guantes de cuero negros o cafés o una chaqueta de cuerina de esas que se encuentran en chapinero valen como 110 o 120",
       "giftImage": "/gifts/sebastian.jpg",
-      "photo": ""
+      "photo": "/participants/sebastian.jpg"
     },
     {
       "id": "9",
       "name": "Sandra granados",
       "gift": "Almohadas ortopédicas- cosas deportivas",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/sandra_granados.jpg"
     },
     {
       "id": "10",
@@ -103,7 +103,7 @@
       "name": "Jhon Granados",
       "gift": "Lo que sea",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/jhon_granados.jpg"
     },
     {
       "id": "16",
@@ -117,7 +117,7 @@
       "name": "Oscar",
       "gift": "Chaqueta impermeable XI \nAnti fluido no tan bombacha",
       "giftImage": "",
-      "photo": ""
+      "photo": "/participants/oscar.jpg"
     }
   ],
   "draw": [
@@ -146,7 +146,7 @@
       "receiverName": "Pedro Granados",
       "receiverGift": "Manos libres",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/pedro_granados.jpg"
     },
     {
       "giverId": "2",
@@ -164,7 +164,7 @@
       "receiverName": "Jhon Granados",
       "receiverGift": "Lo que sea",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/jhon_granados.jpg"
     },
     {
       "giverId": "15",
@@ -209,7 +209,7 @@
       "receiverName": "Sandra granados",
       "receiverGift": "Almohadas ortopédicas- cosas deportivas",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/sandra_granados.jpg"
     },
     {
       "giverId": "9",
@@ -227,7 +227,7 @@
       "receiverName": "Sebastián",
       "receiverGift": "Me gustaría unos guantes de cuero negros o cafés o una chaqueta de cuerina de esas que se encuentran en chapinero valen como 110 o 120",
       "receiverGiftImage": "/gifts/sebastian.jpg",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/sebastian.jpg"
     },
     {
       "giverId": "8",
@@ -272,7 +272,7 @@
       "receiverName": "Oscar",
       "receiverGift": "Chaqueta impermeable XI \nAnti fluido no tan bombacha",
       "receiverGiftImage": "",
-      "receiverPhoto": ""
+      "receiverPhoto": "/participants/oscar.jpg"
     }
   ]
 }
