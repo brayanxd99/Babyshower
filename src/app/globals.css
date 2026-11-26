@@ -23,6 +23,84 @@
   font-family: 'Montserrat', 'Century Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* ============================================================================
+   ANIMATED STAR CHRISTMAS TREE (SVG LOADER)
+   ============================================================================ */
+@keyframes starGrow {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes topStarRadiance {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px #d8e540);
+  }
+  50% {
+    transform: scale(1.35);
+    filter: drop-shadow(0 0 16px #fff176);
+  }
+}
+
+.tree-star-svg path {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: #34d399;
+  stroke: #10b981;
+  stroke-width: 0.25px;
+  opacity: 0;
+  animation: starGrow 0.45s ease-out forwards;
+  animation-delay: calc(var(--no) * 0.024s);
+}
+
+/* Alternating holiday festive colors on branches */
+.tree-star-svg path:nth-child(4n) {
+  fill: #fde047;
+  stroke: #eab308;
+}
+.tree-star-svg path:nth-child(4n + 1) {
+  fill: #34d399;
+  stroke: #10b981;
+}
+.tree-star-svg path:nth-child(4n + 2) {
+  fill: #fb7185;
+  stroke: #e11d48;
+}
+.tree-star-svg path:nth-child(4n + 3) {
+  fill: #38bdf8;
+  stroke: #0284c7;
+}
+
+/* Peak top star */
+.tree-star-svg path.tree-star-top {
+  fill: #d8e540 !important;
+  stroke: #fef08a !important;
+  stroke-width: 0.7px !important;
+  animation: starGrow 0.5s ease-out forwards, topStarRadiance 1.8s ease-in-out infinite 2.2s !important;
+  animation-delay: 2.1s, 2.3s !important;
+}
+
 /* 3D Flip Utilities (preserved for /selah) */
 .perspective-1200 {
   perspective: 1200px;

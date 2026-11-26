@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import santaData from "@/data/santa_data.json";
+import treeStars from "@/data/tree_stars.json";
 
 // ============================================================================
 // CLEAN VECTOR ICONS (Zero Emojis)
@@ -97,14 +98,36 @@ function ChristmasFairyLights() {
 }
 
 // ============================================================================
-// PANTALLA DE CARGA: BOLA DE NAVIDAD ANIMADA (Swaying Bauble)
+// ÁRBOL DE NAVIDAD DE ESTRELLAS ANIMADO (SVG Vector)
 // ============================================================================
-function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
+function AnimatedStarChristmasTree({ className = "w-52 h-60" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 131 140"
+      className={`${className} tree-star-svg overflow-visible drop-shadow-[0_0_15px_rgba(216,229,64,0.35)]`}
+    >
+      {treeStars.map((star, idx) => (
+        <path
+          key={idx}
+          d={star.d}
+          style={{ "--no": star.no } as React.CSSProperties}
+          className={star.isTop ? "tree-star-top" : "tree-star-node"}
+        />
+      ))}
+    </svg>
+  );
+}
+
+// ============================================================================
+// PANTALLA DE CARGA: ÁRBOL DE NAVIDAD DE ESTRELLAS ANIMADO
+// ============================================================================
+function ChristmasTreeLoader({ onFinish }: { onFinish: () => void }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const startTime = Date.now();
-    const duration = 2400; // 2.4 seconds
+    const duration = 2800; // 2.8 seconds
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -121,45 +144,17 @@ function ChristmasBaubleLoader({ onFinish }: { onFinish: () => void }) {
   }, [onFinish]);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#0a1811] via-[#10241a] to-[#07130d] p-6 text-center select-none">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#07130d] via-[#0d2218] to-[#050f09] p-6 text-center select-none animate-fade-in">
       {/* Ambient glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#d4af37]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Swaying Christmas Bauble */}
-      <div className="relative w-48 h-64 mb-4 flex flex-col items-center">
-        {/* Pendulum swing wrapper */}
-        <div className="animate-bauble-swing flex flex-col items-center">
-          {/* String */}
-          <div className="w-[1.5px] h-14 bg-gradient-to-b from-amber-200 via-amber-300 to-amber-400" />
-
-          {/* Golden Cap with Ring */}
-          <div className="relative flex flex-col items-center -mt-0.5">
-            <div className="w-4 h-4 rounded-full border-2 border-amber-300 -mb-1 bg-transparent" />
-            <div className="w-8 h-4 rounded-t-md bg-gradient-to-r from-[#d4af37] via-[#f7e4a1] to-[#b38f2a] shadow-sm border border-amber-200" />
-          </div>
-
-          {/* Glossy Red Christmas Bauble with Gold Ornaments */}
-          <div className="relative w-28 h-28 -mt-0.5 rounded-full shadow-2xl shadow-black/80 flex items-center justify-center overflow-hidden border border-amber-300/40 bg-gradient-to-br from-[#c92a3b] via-[#911624] to-[#4a0810]">
-            {/* 3D Glass Light Reflection */}
-            <div className="absolute top-2 left-3 w-10 h-7 rounded-full bg-white/35 blur-[2px] transform -rotate-35" />
-
-            {/* Decorative Gold Filigree Pattern */}
-            <div className="w-full h-8 border-y border-amber-300/50 flex items-center justify-around px-2 opacity-80">
-              <SparkleStarIcon className="w-3.5 h-3.5 text-amber-200" />
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-200" />
-              <SparkleStarIcon className="w-4 h-4 text-amber-300" />
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-200" />
-              <SparkleStarIcon className="w-3.5 h-3.5 text-amber-200" />
-            </div>
-
-            {/* Shimmer sweep */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-bauble-shimmer pointer-events-none" />
-          </div>
-        </div>
+      {/* Animated Star Christmas Tree */}
+      <div className="relative w-48 sm:w-56 h-52 sm:h-60 mb-3 flex items-center justify-center">
+        <AnimatedStarChristmasTree className="w-full h-full" />
       </div>
 
       {/* Typography with Christmas Script */}
-      <h2 className="font-christmas-script text-5xl sm:text-6xl text-amber-200 tracking-wide mb-0.5">
+      <h2 className="font-christmas-script text-5xl sm:text-6xl text-amber-200 tracking-wide mb-0.5 drop-shadow-sm">
         Santa Secreto
       </h2>
       <p className="font-editorial text-xs sm:text-sm text-amber-100/80 tracking-widest uppercase mb-6">
@@ -331,7 +326,7 @@ export default function SecretSantaApp() {
 
   return (
     <>
-      {loading && <ChristmasBaubleLoader onFinish={() => setLoading(false)} />}
+      {loading && <ChristmasTreeLoader onFinish={() => setLoading(false)} />}
 
       <main className="relative min-h-[100dvh] bg-gradient-to-b from-[#0a1811] via-[#12281d] to-[#07130d] text-white flex flex-col justify-between items-center px-4 py-6 sm:py-8 overflow-x-hidden select-none">
         {/* Festive Fairy Lights across the top */}
